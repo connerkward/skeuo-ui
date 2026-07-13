@@ -3,7 +3,7 @@
   "title": "N64 Cutscene",
   "mode": "templateless",
   "material_is_dark": true,
-  "seed": 610,
+  "seed": 623,
   "palette": {
     "muted_teal": [
       60,
@@ -31,7 +31,7 @@
       58
     ]
   },
-  "theme_prompt": "N64-era pre-rendered CUTSCENE character look: a blocky LOW-POLY figure-like housing, flat-shaded faceted surfaces, muted 90s render palette, soft pre-rendered lighting, slightly plasticky mascot-character forms \u2014 like a Nintendo-64 in-engine cutscene model. Chunky polygons, smooth gouraud gradients, nostalgic low-fidelity 3D.",
+  "theme_prompt": "N64-era pre-rendered CUTSCENE character look. The housing MUST read as a RECOGNIZABLE low-poly CHARACTER \u2014 a blocky mascot creature or humanoid with a clearly legible HEAD/FACE (eyes, brow, snout or nose) atop a distinct torso/body, in the spirit of a Banjo-Kazooie or Ocarina-of-Time in-engine cutscene model. NOT an abstract amorphous polygonal blob, NOT a lumpy faceted rock or boulder \u2014 an identifiable character silhouette. The player controls are inset into the character's chest/torso panel (screen where the chest is, buttons and knob as body details). Flat-shaded chunky polygons, smooth gouraud gradients, muted 90s render palette, soft pre-rendered lighting, plasticky low-poly 3D. A viewer must instantly say 'that's a character', not 'that's a weird shape'.",
   "lighting": {
     "emissive_hint": "subtle screen glow only \u2014 matte low-poly plastic does not emit",
     "emissive_color": "auto",
