@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gen12 inpaint fixes — review</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0f12;color:#e6e8eb;font:14px/1.5 -apple-system,system-ui,sans-serif}
+header{padding:20px 24px;border-bottom:1px solid #24282e;position:sticky;top:0;background:#0d0f12ee;backdrop-filter:blur(8px);z-index:5}
+h1{margin:0 0 6px;font-size:20px}
+.sub{color:#9aa0a8;font-size:13px;max-width:90ch}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.fix{border:1px solid #24282e;border-radius:12px;margin:16px 0;background:#14171b;overflow:hidden}
+.fh{padding:12px 16px;border-bottom:1px solid #24282e;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fh h2{margin:0;font-size:15px;font-family:ui-monospace,monospace}
+.what{color:#c8cdd3;font-size:13px}
+.tag{font-size:11px;color:#0d0f12;background:#3ddc84;border-radius:20px;padding:1px 9px;font-weight:700}
+.pair{display:flex;gap:14px;padding:16px;flex-wrap:wrap}
+.col{flex:1 1 300px;min-width:260px}
+.col .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9aa0a8;margin-bottom:6px}
+.col.before .lab{color:#ff9f40}
+.col.after .lab{color:#3ddc84}
+.col img{width:100%;border-radius:8px;border:1px solid #24282e;display:block;background:#000}
+.skin-h{font-size:12px;color:#6f7680;margin:26px 0 2px;font-family:ui-monospace,monospace;letter-spacing:.05em}
+</style></head><body>
+<header>
+  <h1>gen12 — what the inpaint pass fixed (before → after)</h1>
+  <div class="sub">6 skins, phantom/duplicate controls + baked text erased via Gemini 2.5 Flash (gpt-image-2 fallback on biomech), ~$0.65. Each row is the actual localized edit crop. These are PAINT-defect fixes only — control-MAPPING fixes are a separate running pass. Comment on any.</div>
+</header>
+<div class="wrap" id="wrap"></div>
+<script>
+const FIX = [
+ {skin:"fa-pod", label:"phantom shuffle button", what:"Stray unclaimed shuffle-icon button (icon + dome + leftover rim ring, 2 passes) erased to flat continuous blue surface.",
+  before:"assets-fa-pod/erase-verify/phantom-shuffle-20260712T193130-before.png",
+  after:"assets-fa-pod/erase-verify/phantom-shuffle-pass2-20260712T193212-after.png"},
+ {skin:"wmp-vario", label:"phantom loop button", what:"Unclaimed loop-icon button erased.",
+  before:"assets-wmp-vario/erase-verify/phantom-loop-20260712T193250-before.png",
+  after:"assets-wmp-vario/erase-verify/phantom-loop-20260712T193250-after.png"},
+ {skin:"wmp-vario", label:"duplicate glyph on repeat face", what:"Duplicate list-icon glyph baked onto the real repeat button's face erased; housing kept, face blank.",
+  before:"assets-wmp-vario/erase-verify/dup-icon-repeat-20260712T193324-before.png",
+  after:"assets-wmp-vario/erase-verify/dup-icon-repeat-20260712T193324-after.png"},
+ {skin:"wc-goldshield", label:"phantom shuffle-gem button", what:"Unclaimed duplicate shuffle-gem button erased.",
+  before:"assets-wc-goldshield/erase-verify/phantom-shuffle-gem-20260712T193354-before.png",
+  after:"assets-wc-goldshield/erase-verify/phantom-shuffle-gem-20260712T193354-after.png"},
+ {skin:"wc-goldshield", label:"baked runic text on frame", what:"Carved runic text on all 4 sides of the screen's gold frame erased in one crop; gems/screen/lion emblem untouched.",
+  before:"assets-wc-goldshield/erase-verify/baked-runic-text-20260712T193438-before.png",
+  after:"assets-wc-goldshield/erase-verify/baked-runic-text-20260712T193438-after.png"},
+ {skin:"biomech-giger", label:"phantom loop button (hardest, 5 tries)", what:"Unclaimed loop-icon button erased; landed organic ribbed fill matching the skin's own cavity motif via gpt-image-2 fallback.",
+  before:"assets-biomech-giger/erase-verify/phantom-loop-20260712T193528-before.png",
+  after:"assets-biomech-giger/erase-verify/phantom-loop-gpt2-20260712T195034-after.png"},
+ {skin:"myst-arcanum", label:"baked EMPTY text", what:"'EMPTY' text baked into the vol gauge's tick rim erased.",
+  before:"assets-myst-arcanum/erase-verify/empty-text-20260712T193839-before.png",
+  after:"assets-myst-arcanum/erase-verify/empty-text-20260712T193839-after.png"},
+ {skin:"myst-arcanum", label:"phantom pearl button", what:"Unclaimed plain pearl-sphere button erased.",
+  before:"assets-myst-arcanum/erase-verify/phantom-pearl-20260712T193923-before.png",
+  after:"assets-myst-arcanum/erase-verify/phantom-pearl-20260712T193923-after.png"},
+ {skin:"steam-porthole", label:"baked shuffle button in vol socket", what:"Baked duplicate shuffle button sitting inside the vol knob socket erased to a clean empty socket.",
+  before:"assets-steam-porthole/erase-verify/vol-socket-residue-20260712T194210-before.png",
+  after:"assets-steam-porthole/erase-verify/vol-socket-residue-20260712T194210-after.png"},
+];
+const wrap = document.getElementById('wrap');
+let cur = "";
+for(const f of FIX){
+  if(f.skin!==cur){ cur=f.skin; const h=document.createElement('div'); h.className='skin-h'; h.textContent=f.skin; wrap.appendChild(h); }
+  const el=document.createElement('section'); el.className='fix';
+  el.innerHTML=`<div class="fh"><h2>${f.skin}</h2><span class="tag">${f.label}</span><span class="what">${f.what}</span></div>
+   <div class="pair">
+     <div class="col before"><div class="lab">before</div><a href="${f.before}" target="_blank"><img src="${f.before}" loading="lazy"></a></div>
+     <div class="col after"><div class="lab">after</div><a href="${f.after}" target="_blank"><img src="${f.after}" loading="lazy"></a></div>
+   </div>`;
+  wrap.appendChild(el);
+}
+</script>
+</body></html>

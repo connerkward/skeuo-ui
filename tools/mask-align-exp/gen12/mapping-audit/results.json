@@ -1,0 +1,884 @@
+{
+  "biomech-giger": {
+    "skin": "biomech-giger",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081a/w2G5UYNIl-QQMJFQeZhz2_biomech-giger-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the play/pause button, which features both play and pause icons.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the previous track button with the standard skip-back icon.\"\n    },\n    \"next\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a blank button, while the actual next-track button is to its right, incorrectly labeled 'repeat'.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the next-track button (>>| icon), not a repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the queue/playlist button, identified by its list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the large circular volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"There is no box for 'seek', but the long horizontal slot labeled 'visualizer' is the likely seek bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the shuffle control, which is a lever with a shuffle icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on a long horizontal slot that is almost certainly the seek bar, not a visualizer.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the square screen area intended for album art.\"\n    }\n  },\n  \"mapping_score_0_10\": 6,\n  \"summary\": \"The mapping is mostly correct for major controls, but suffers from several critical errors, including swapped and missed labels for transport and display elements.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the play/pause button, which features both play and pause icons."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the previous track button with the standard skip-back icon."
+        },
+        "next": {
+          "verdict": "MISSED",
+          "note": "The box is on a blank button, while the actual next-track button is to its right, incorrectly labeled 'repeat'."
+        },
+        "repeat": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the next-track button (>>| icon), not a repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the queue/playlist button, identified by its list icon."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the large circular volume knob."
+        },
+        "seek": {
+          "verdict": "MISSED",
+          "note": "There is no box for 'seek', but the long horizontal slot labeled 'visualizer' is the likely seek bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the shuffle control, which is a lever with a shuffle icon."
+        },
+        "visualizer": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on a long horizontal slot that is almost certainly the seek bar, not a visualizer."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the square screen area intended for album art."
+        }
+      },
+      "mapping_score_0_10": 6,
+      "summary": "The mapping is mostly correct for major controls, but suffers from several critical errors, including swapped and missed labels for transport and display elements."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 2005,
+      "total_tokens": 4489,
+      "cost": 0.02090725,
+      "prompt_tokens_details": {
+        "cached_tokens": 1998,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "claymation": {
+    "skin": "claymation",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081a/qkQ_QwnM2LSjGq4WXQC8X_claymation-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the large circular play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on an empty background area, while the actual previous track button (<<) is the green button labeled 'repeat'.\"\n    },\n    \"next\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is incorrectly placed over the right side of the pause button, while the actual next track button (>>) is the green button labeled 'queue'.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the previous track button (<<), not the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the next track button (>>), not a queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the repeat button (circular arrows), not a volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box covers the shuffle button and a screen, while the actual seek bar is the long horizontal slot below it, labeled 'visualizer'.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on an empty circular cutout, while the actual shuffle button (crossed arrows) is to its right.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the seek/scrub bar, not the visualizer screen.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main rectangular screen for the album art.\"\n    }\n  },\n  \"mapping_score_0_10\": 2,\n  \"summary\": \"The mapping is extremely poor, with only 2 of 10 labels correctly placed and the rest pointing to wrong controls or empty space.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the large circular play/pause button."
+        },
+        "prev": {
+          "verdict": "MISSED",
+          "note": "The box is on an empty background area, while the actual previous track button (<<) is the green button labeled 'repeat'."
+        },
+        "next": {
+          "verdict": "MISSED",
+          "note": "The box is incorrectly placed over the right side of the pause button, while the actual next track button (>>) is the green button labeled 'queue'."
+        },
+        "repeat": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the previous track button (<<), not the repeat button."
+        },
+        "queue": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the next track button (>>), not a queue/playlist button."
+        },
+        "vol": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the repeat button (circular arrows), not a volume knob."
+        },
+        "seek": {
+          "verdict": "MISSED",
+          "note": "The box covers the shuffle button and a screen, while the actual seek bar is the long horizontal slot below it, labeled 'visualizer'."
+        },
+        "shuffle": {
+          "verdict": "MISSED",
+          "note": "The box is on an empty circular cutout, while the actual shuffle button (crossed arrows) is to its right."
+        },
+        "visualizer": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the seek/scrub bar, not the visualizer screen."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main rectangular screen for the album art."
+        }
+      },
+      "mapping_score_0_10": 2,
+      "summary": "The mapping is extremely poor, with only 2 of 10 labels correctly placed and the rest pointing to wrong controls or empty space."
+    },
+    "usage": {
+      "prompt_tokens": 2481,
+      "completion_tokens": 1572,
+      "total_tokens": 4053,
+      "cost": 0.01882125,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "diablo-gothic": {
+    "skin": "diablo-gothic",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081a/VLU6mRvLg4h0iL9gLri_G_diablo-gothic-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the seek/progress bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the visualizer display panel.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the album art display panel.\"\n    }\n  },\n  \"mapping_score_0_10\": 10,\n  \"summary\": \"The mapping is perfect, with all 10 labels correctly identifying their corresponding controls.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the volume knob."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the seek/progress bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the visualizer display panel."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the album art display panel."
+        }
+      },
+      "mapping_score_0_10": 10,
+      "summary": "The mapping is perfect, with all 10 labels correctly identifying their corresponding controls."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 1115,
+      "total_tokens": 3599,
+      "cost": 0.014255,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "fa-pod": {
+    "skin": "fa-pod",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081a/vcyRmr0LSOTb6BkgdA1pU_fa-pod-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the large central play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box is correctly placed on the previous track button with the skip-back icon.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box is correctly placed on the next track button with the skip-forward icon.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button with the circular arrows icon.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button with the list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the large circular volume knob/dial at the bottom.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the horizontal seek bar slot.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button with the crossed arrows icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the rectangular screen area intended for the visualizer.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main rectangular screen area for album art.\"\n    }\n  },\n  \"mapping_score_0_10\": 10,\n  \"summary\": \"All 10 controls are perfectly and accurately labeled on the skin.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the large central play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box is correctly placed on the previous track button with the skip-back icon."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box is correctly placed on the next track button with the skip-forward icon."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button with the circular arrows icon."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button with the list icon."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the large circular volume knob/dial at the bottom."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the horizontal seek bar slot."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button with the crossed arrows icon."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the rectangular screen area intended for the visualizer."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main rectangular screen area for album art."
+        }
+      },
+      "mapping_score_0_10": 10,
+      "summary": "All 10 controls are perfectly and accurately labeled on the skin."
+    },
+    "usage": {
+      "prompt_tokens": 2482,
+      "completion_tokens": 1227,
+      "total_tokens": 3709,
+      "cost": 0.0153725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "fa-sky": {
+    "skin": "fa-sky",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa20826/Ghv5s1A9Iab7qSYV6lcvr_fa-sky-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the next-track button, not the previous-track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the previous-track button, not the next-track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the location for the volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on the visualizer and empty space, while the actual seek bar is the long diagonal slot to its left.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the visualizer panel.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the album art panel.\"\n    }\n  },\n  \"mapping_score_0_10\": 7,\n  \"summary\": \"Most controls are correctly mapped, but the 'prev' and 'next' buttons are swapped, and the 'seek' bar is completely missed.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the play/pause button."
+        },
+        "prev": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the next-track button, not the previous-track button."
+        },
+        "next": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the previous-track button, not the next-track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the location for the volume knob."
+        },
+        "seek": {
+          "verdict": "MISSED",
+          "note": "The box is on the visualizer and empty space, while the actual seek bar is the long diagonal slot to its left."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the visualizer panel."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the album art panel."
+        }
+      },
+      "mapping_score_0_10": 7,
+      "summary": "Most controls are correctly mapped, but the 'prev' and 'next' buttons are swapped, and the 'seek' bar is completely missed."
+    },
+    "usage": {
+      "prompt_tokens": 2482,
+      "completion_tokens": 1507,
+      "total_tokens": 3989,
+      "cost": 0.0181725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "fallout-pipboy": {
+    "skin": "fallout-pipboy",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/WvyxfNZ8vlcV-k-Jjcn3l_fallout-pipboy-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the button with the play/pause icon.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button with the circular arrow icon.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue button with the list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a headphone jack, while the actual volume knob is the large dial on the top right side of the device.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the horizontal slot that serves as the track for the seek bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button with the crossed arrows icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the long rectangular screen intended for the audio visualizer.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main screen where the album art would be displayed.\"\n    }\n  },\n  \"mapping_score_0_10\": 9,\n  \"summary\": \"The mapping is excellent, with 9 out of 10 controls correctly identified; only the volume knob was missed.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the button with the play/pause icon."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button with the circular arrow icon."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue button with the list icon."
+        },
+        "vol": {
+          "verdict": "MISSED",
+          "note": "The box is on a headphone jack, while the actual volume knob is the large dial on the top right side of the device."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the horizontal slot that serves as the track for the seek bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button with the crossed arrows icon."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the long rectangular screen intended for the audio visualizer."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main screen where the album art would be displayed."
+        }
+      },
+      "mapping_score_0_10": 9,
+      "summary": "The mapping is excellent, with 9 out of 10 controls correctly identified; only the volume knob was missed."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 1462,
+      "total_tokens": 3946,
+      "cost": 0.017725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "fallout-vault": {
+    "skin": "fallout-vault",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/nLzxLvHSXtVGAA4sOE4tU_fallout-vault-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button with its circular arrows icon.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue button with its list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the large circular volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the horizontal seek/scrub bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button with its crossed-arrows icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the secondary screen intended for the visualizer.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main screen intended for album art.\"\n    }\n  },\n  \"mapping_score_0_10\": 10,\n  \"summary\": \"This is a perfect mapping; all 10 controls are correctly identified.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button with its circular arrows icon."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue button with its list icon."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the large circular volume knob."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the horizontal seek/scrub bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button with its crossed-arrows icon."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the secondary screen intended for the visualizer."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main screen intended for album art."
+        }
+      },
+      "mapping_score_0_10": 10,
+      "summary": "This is a perfect mapping; all 10 controls are correctly identified."
+    },
+    "usage": {
+      "prompt_tokens": 2483,
+      "completion_tokens": 1193,
+      "total_tokens": 3676,
+      "cost": 0.01503375,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "myst-arcanum": {
+    "skin": "myst-arcanum",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/lSKJAiK57_HmOTP0JbaEF_myst-arcanum-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a blank decorative button, while the actual next-track button is immediately to its right.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the vertical seek bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the visualizer panel.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the album art display area.\"\n    }\n  },\n  \"mapping_score_0_10\": 9,\n  \"summary\": \"The mapping is excellent, with only the 'next' button being incorrectly placed on an adjacent blank button.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the previous track button."
+        },
+        "next": {
+          "verdict": "MISSED",
+          "note": "The box is on a blank decorative button, while the actual next-track button is immediately to its right."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the volume knob."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the vertical seek bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the visualizer panel."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the album art display area."
+        }
+      },
+      "mapping_score_0_10": 9,
+      "summary": "The mapping is excellent, with only the 'next' button being incorrectly placed on an adjacent blank button."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 1275,
+      "total_tokens": 3759,
+      "cost": 0.015855,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "n64-cutscene": {
+    "skin": "n64-cutscene",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/1-mbokV7AacVqpt6txCSj_n64-cutscene-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the seek slider.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the rectangular visualizer screen.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main screen for album art.\"\n    }\n  },\n  \"mapping_score_0_10\": 10,\n  \"summary\": \"This is a perfect mapping, with all 10 controls correctly identified and framed.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the volume knob."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the seek slider."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the rectangular visualizer screen."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main screen for album art."
+        }
+      },
+      "mapping_score_0_10": 10,
+      "summary": "This is a perfect mapping, with all 10 controls correctly identified and framed."
+    },
+    "usage": {
+      "prompt_tokens": 2485,
+      "completion_tokens": 1334,
+      "total_tokens": 3819,
+      "cost": 0.01644625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "ps1-crunchy": {
+    "skin": "ps1-crunchy",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/NPUAxd0xtfKbKeu9gmiCf_ps1-crunchy-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on part of the visualizer screen, while the actual volume knob is the separate circular piece at the bottom-left of the image.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the seek bar track.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the visualizer screen.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the album art screen.\"\n    }\n  },\n  \"mapping_score_0_10\": 9,\n  \"summary\": \"The mapping is excellent, with only the volume knob being misidentified.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the repeat button."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "MISSED",
+          "note": "The box is on part of the visualizer screen, while the actual volume knob is the separate circular piece at the bottom-left of the image."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the seek bar track."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the visualizer screen."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the album art screen."
+        }
+      },
+      "mapping_score_0_10": 9,
+      "summary": "The mapping is excellent, with only the volume knob being misidentified."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 1574,
+      "total_tokens": 4058,
+      "cost": 0.018845,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "steam-porthole": {
+    "skin": "steam-porthole",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/8d0qB6M_caXu3zevL551k_steam-porthole-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on the lower part of the volume knob, while the real play/pause button is the large button with the play/pause icon above.\"\n    },\n    \"prev\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the repeat button, not the previous track button which is to its left.\"\n    },\n    \"next\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the queue/playlist button, not the next track button which is the large button with the '>>|' icon.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the previous track button, while the actual repeat button is to its right.\"\n    },\n    \"queue\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on the central volume knob, while the real queue button with the list icon is to the right.\"\n    },\n    \"vol\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the repeat button, while the actual volume control is the large central knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a decorative panel, while the real seek bar is the long horizontal slot above the main buttons.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the shuffle button with the crossed-arrows icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on the main transport control buttons, while the visualizer/display screen is the large rectangular area above.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the main display screen where album art would be shown.\"\n    }\n  },\n  \"mapping_score_0_10\": 2,\n  \"summary\": \"The mapping is very poor, with most labels placed on incorrect controls or empty space.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "MISSED",
+          "note": "The box is on the lower part of the volume knob, while the real play/pause button is the large button with the play/pause icon above."
+        },
+        "prev": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the repeat button, not the previous track button which is to its left."
+        },
+        "next": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the queue/playlist button, not the next track button which is the large button with the '>>|' icon."
+        },
+        "repeat": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the previous track button, while the actual repeat button is to its right."
+        },
+        "queue": {
+          "verdict": "MISSED",
+          "note": "The box is on the central volume knob, while the real queue button with the list icon is to the right."
+        },
+        "vol": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the repeat button, while the actual volume control is the large central knob."
+        },
+        "seek": {
+          "verdict": "MISSED",
+          "note": "The box is on a decorative panel, while the real seek bar is the long horizontal slot above the main buttons."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the shuffle button with the crossed-arrows icon."
+        },
+        "visualizer": {
+          "verdict": "MISSED",
+          "note": "The box is on the main transport control buttons, while the visualizer/display screen is the large rectangular area above."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the main display screen where album art would be shown."
+        }
+      },
+      "mapping_score_0_10": 2,
+      "summary": "The mapping is very poor, with most labels placed on incorrect controls or empty space."
+    },
+    "usage": {
+      "prompt_tokens": 2483,
+      "completion_tokens": 2028,
+      "total_tokens": 4511,
+      "cost": 0.02338375,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "wc-goldshield": {
+    "skin": "wc-goldshield",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/3RwdP3-Tji9YZnhjjO2Hw_wc-goldshield-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on the album art display; the real play/pause button is mislabeled as 'prev'.\"\n    },\n    \"prev\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the play/pause button, not the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the previous track button, not the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the next track button, not the repeat button.\"\n    },\n    \"queue\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the repeat button, not the queue/playlist button.\"\n    },\n    \"vol\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the location for the volume knob.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the seek bar track.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on the queue/playlist button; there is no visible shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the visualizer display panel.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"WRONG-LOCATION\",\n      \"note\": \"The box is on the visualizer panel; the album art panel is mislabeled as 'playpause'.\"\n    }\n  },\n  \"mapping_score_0_10\": 3,\n  \"summary\": \"The mapping is very poor, with most button controls being cyclically misidentified and screen panels swapped.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "MISSED",
+          "note": "The box is on the album art display; the real play/pause button is mislabeled as 'prev'."
+        },
+        "prev": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the play/pause button, not the previous track button."
+        },
+        "next": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the previous track button, not the next track button."
+        },
+        "repeat": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the next track button, not the repeat button."
+        },
+        "queue": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the repeat button, not the queue/playlist button."
+        },
+        "vol": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the location for the volume knob."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the seek bar track."
+        },
+        "shuffle": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on the queue/playlist button; there is no visible shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the visualizer display panel."
+        },
+        "album_art": {
+          "verdict": "WRONG-LOCATION",
+          "note": "The box is on the visualizer panel; the album art panel is mislabeled as 'playpause'."
+        }
+      },
+      "mapping_score_0_10": 3,
+      "summary": "The mapping is very poor, with most button controls being cyclically misidentified and screen panels swapped."
+    },
+    "usage": {
+      "prompt_tokens": 2483,
+      "completion_tokens": 1790,
+      "total_tokens": 4273,
+      "cost": 0.02100375,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "wmp-quicksilver": {
+    "skin": "wmp-quicksilver",
+    "templated": true,
+    "image_url": "https://v3b.fal.media/files/b/0aa20827/OpMLx5br5YSo8Rjq7-WUn_wmp-quicksilver-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the repeat button with its circular arrows icon.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the queue/playlist button, which has a list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a circular depression where the volume knob should be, but the actual knob asset is shown separately in the image below.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the horizontal slot for the seek bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the shuffle button with its crossed-arrows icon.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the secondary screen area intended for the visualizer.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the main display screen where album art is shown.\"\n    }\n  },\n  \"mapping_score_0_10\": 9,\n  \"summary\": \"Excellent mapping with 9 out of 10 controls correctly identified; only the volume knob was missed.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the next track button."
+        },
+        "repeat": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the repeat button with its circular arrows icon."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the queue/playlist button, which has a list icon."
+        },
+        "vol": {
+          "verdict": "MISSED",
+          "note": "The box is on a circular depression where the volume knob should be, but the actual knob asset is shown separately in the image below."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the horizontal slot for the seek bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the shuffle button with its crossed-arrows icon."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the secondary screen area intended for the visualizer."
+        },
+        "album_art": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the main display screen where album art is shown."
+        }
+      },
+      "mapping_score_0_10": 9,
+      "summary": "Excellent mapping with 9 out of 10 controls correctly identified; only the volume knob was missed."
+    },
+    "usage": {
+      "prompt_tokens": 2485,
+      "completion_tokens": 1957,
+      "total_tokens": 4442,
+      "cost": 0.02267625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "wmp-vario": {
+    "skin": "wmp-vario",
+    "templated": false,
+    "image_url": "https://v3b.fal.media/files/b/0aa2081b/c_Hl61tXwH_m9MIcWrH2O_wmp-vario-vlm.jpg",
+    "model": "google/gemini-2.5-pro (via openrouter/router/vision)",
+    "raw_output": "```json\n{\n  \"controls\": {\n    \"playpause\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the central play/pause button.\"\n    },\n    \"prev\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box is correctly placed on the previous track button.\"\n    },\n    \"next\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box is correctly placed on the next track button.\"\n    },\n    \"repeat\": {\n      \"verdict\": \"WRONG-CONTROL\",\n      \"note\": \"The box is on a blank circular button, but there is no repeat icon on it or anywhere else on the player.\"\n    },\n    \"queue\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the queue/playlist button with a list icon.\"\n    },\n    \"vol\": {\n      \"verdict\": \"MISSED\",\n      \"note\": \"The box is on a large speaker-like element, while the actual volume knob is shown as a separate asset at the bottom of the image.\"\n    },\n    \"seek\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly frames the seek bar.\"\n    },\n    \"shuffle\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box is correctly placed on the shuffle button.\"\n    },\n    \"visualizer\": {\n      \"verdict\": \"CORRECT\",\n      \"note\": \"The box correctly identifies the rectangular screen area intended for visualizations.\"\n    },\n    \"album_art\": {\n      \"verdict\": \"WRONG-LOCATION\",\n      \"note\": \"There is no bounding box with the label 'album_art' in the image.\"\n    }\n  },\n  \"mapping_score_0_10\": 7,\n  \"summary\": \"The mapping is mostly accurate, but it misidentifies the volume knob and a generic button as the repeat control.\"\n}\n```",
+    "parsed": {
+      "controls": {
+        "playpause": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the central play/pause button."
+        },
+        "prev": {
+          "verdict": "CORRECT",
+          "note": "The box is correctly placed on the previous track button."
+        },
+        "next": {
+          "verdict": "CORRECT",
+          "note": "The box is correctly placed on the next track button."
+        },
+        "repeat": {
+          "verdict": "WRONG-CONTROL",
+          "note": "The box is on a blank circular button, but there is no repeat icon on it or anywhere else on the player."
+        },
+        "queue": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the queue/playlist button with a list icon."
+        },
+        "vol": {
+          "verdict": "MISSED",
+          "note": "The box is on a large speaker-like element, while the actual volume knob is shown as a separate asset at the bottom of the image."
+        },
+        "seek": {
+          "verdict": "CORRECT",
+          "note": "The box correctly frames the seek bar."
+        },
+        "shuffle": {
+          "verdict": "CORRECT",
+          "note": "The box is correctly placed on the shuffle button."
+        },
+        "visualizer": {
+          "verdict": "CORRECT",
+          "note": "The box correctly identifies the rectangular screen area intended for visualizations."
+        },
+        "album_art": {
+          "verdict": "WRONG-LOCATION",
+          "note": "There is no bounding box with the label 'album_art' in the image."
+        }
+      },
+      "mapping_score_0_10": 7,
+      "summary": "The mapping is mostly accurate, but it misidentifies the volume knob and a generic button as the repeat control."
+    },
+    "usage": {
+      "prompt_tokens": 2484,
+      "completion_tokens": 1908,
+      "total_tokens": 4392,
+      "cost": 0.022185,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "skin": "fa-pod",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/fa-pod-overlay.png"
+  },
+  {
+    "skin": "fa-sky",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/fa-sky-overlay.png"
+  },
+  {
+    "skin": "wmp-quicksilver",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/wmp-quicksilver-overlay.png"
+  },
+  {
+    "skin": "wmp-vario",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/wmp-vario-overlay.png"
+  },
+  {
+    "skin": "steam-porthole",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/steam-porthole-overlay.png"
+  },
+  {
+    "skin": "myst-arcanum",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/myst-arcanum-overlay.png"
+  },
+  {
+    "skin": "fallout-pipboy",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/fallout-pipboy-overlay.png"
+  },
+  {
+    "skin": "fallout-vault",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/fallout-vault-overlay.png"
+  },
+  {
+    "skin": "wc-goldshield",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/wc-goldshield-overlay.png"
+  },
+  {
+    "skin": "diablo-gothic",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/diablo-gothic-overlay.png"
+  },
+  {
+    "skin": "ps1-crunchy",
+    "templated": true,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/ps1-crunchy-overlay.png"
+  },
+  {
+    "skin": "n64-cutscene",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/n64-cutscene-overlay.png"
+  },
+  {
+    "skin": "claymation",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 0,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/claymation-overlay.png"
+  },
+  {
+    "skin": "biomech-giger",
+    "templated": false,
+    "n_controls": 10,
+    "n_missing_device": 1,
+    "control_ids": [
+      "album_art",
+      "next",
+      "playpause",
+      "prev",
+      "queue",
+      "repeat",
+      "seek",
+      "shuffle",
+      "visualizer",
+      "vol"
+    ],
+    "overlay_path": "/Users/conner/dev/skeuo-ui/tools/mask-align-exp/gen12/mapping-audit/biomech-giger-overlay.png"
+  }
+]
