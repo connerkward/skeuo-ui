@@ -1,6 +1,51 @@
 # gen12 TODO
 
 ---
+## SESSION STATE (2026-10-21) — mapping audit + inpaint cleanup; mapping-FIX is WIP-UNVERIFIED on a branch
+
+**The deep problem surfaced this session:** the deterministic gate checks STRUCTURAL sanity (every
+control has a box) but is BLIND to SEMANTIC correctness (box on the RIGHT control). It rubber-stamps
+badly mis-mapped skins. A VLM semantic audit (`mapping-audit/`, gemini-2.5-pro, ~$0.26, committed
+`365978f6`) scored each skin's mapping:
+- **Perfect (10):** diablo-gothic, fa-pod, fallout-vault, n64-cutscene
+- **Good (9):** fallout-pipboy, myst-arcanum, ps1-crunchy, wmp-quicksilver (each misses only ONE —
+  usually the isolated vol knob)
+- **Mid (6–7):** fa-sky (prev/next swap + seek missed), wmp-vario (vol missed + repeat on blank),
+  biomech-giger (next/repeat swap + seek↔visualizer swap)
+- **DISASTERS (≤3):** steam-porthole (2), claymation (2), wc-goldshield (3) — transport buttons
+  shifted/cyclically mis-assigned; 2 of 3 are TEMPLATED (paint model rearranged the layout so pasted
+  template boxes miss).
+- **Dominant failure modes:** (1) transport-button cyclic-swap, (2) isolated vol-knob missed (4 skins),
+  (3) seek undetected / confused with visualizer slot, (4) template-paste mismatch.
+
+**Mapping FIX — WIP, UNVERIFIED, on branch `worktree-agent-afe8c6dd0f37424ff` (commit `802dce4b`):**
+`extract12.py` +274/−39 targeting the 4 modes above (transport role re-assignment, isolated vol-knob +
+seek detection, template-vs-detected reconciliation, size-plausibility confident-lock). The agent hit
+an API error after only 4/14 re-extracted; **the VLM re-audit that would confirm scores improved was
+NEVER run.** DO NOT merge to main until re-extracted across the full roster AND re-audited (the audit is
+the independent check; the gate lies). Also pending at merge: re-extract the 6 inpainted skins against
+the NEW inpainted paint (that agent branched before the inpaint commit). NEXT GATE WORK: add a
+semantic-mapping VLM check as a real gate so mis-maps can't pass structurally.
+
+**Inpaint cleanup — DONE, committed+pushed `afb8516b` (~$0.65):** 6 skins' phantom/duplicate controls +
+baked text erased (Gemini 2.5 Flash, gpt-image-2 fallback on biomech), re-extracted, SOTA-eye verified.
+fa-pod, wmp-vario, wc-goldshield, biomech-giger, myst-arcanum, steam-porthole. New reusable tool
+`phantom_erase.py` (manual-bbox erase driver). Before/after review: `inpaint-review.html`.
+
+**n64-cutscene brief fix — committed `4a2482e9`, re-roll PENDING user A/B:** the painted housing was an
+amorphous faceted blob, not a legible character; brief strengthened to demand a recognizable low-poly
+CHARACTER (head/face + torso). Needs ONE ~$0.15 Vertex re-roll to take effect — user hasn't chosen
+re-roll-now vs hold-for-next-batch (paint freeze in effect).
+
+**FLAGGED, not mine, left untouched in main working tree (need user disposition):**
+- `Rick Astley - … [dQw4w9WgXcQ].mkv` + 2 .srt at REPO ROOT — copyrighted media, prior session,
+  should NOT be committed; trash or relocate.
+- ~146-file pre-existing uncommitted binary pile (paint/mask/regions churn across skins I didn't touch,
+  + loose `ps1crunchy-*.png`, `tt1-state-*.png`, `shuffle-btn-*.png`, untracked `assets-*-shapematch/`,
+  `-tt-baseline/`, `director-gate.json`, `observe/probe.json`) — prior-session WIP; not swept per
+  shared-checkout discipline. Someone should reconcile/commit or discard intentionally.
+
+---
 ## TABLED (2026-07-12) — the WILD SWITCH / physical-toggle problem — revisit later
 
 Superseded FOR NOW by the icon-button pivot: shuffle is a **lit icon button** (STATEFUL_LIT_ICON
