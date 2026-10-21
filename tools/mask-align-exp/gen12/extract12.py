@@ -24,6 +24,7 @@ import numpy as np
 import cv2
 from PIL import Image
 from scipy import ndimage
+from scipy.optimize import linear_sum_assignment
 from knob_angle import detect_from_sprite
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -42,6 +43,8 @@ KNOBS = [k for k in SP if ROLES.get(k) == "knob"] or [k for k in SP if k == "vol
 SLIDER = next((k for k in SP if ROLES.get(k) == "slider"), "seek" if "seek" in SP else None)
 TOGGLE = next((k for k in SP if ROLES.get(k) == "toggle"), "tog" if "tog" in SP else None)
 TEMPLATED = bool(RES.get("template"))
+DEFSZ = RES.get("defsz", {})     # moved up from the template-fallback section (was line ~458) --
+                                  # needed here for the size-sanity gate in _exclusive_blob_assign
 # TOGGLE_TRACK (2026-07-12, genskin.py TOGGLE_TRACK_ENABLED): the shuffle is a TWO-DETENT
 # TRACK SLIDER — ONE loose lever strip cell + a painted empty track on the device — instead
 # of the legacy two-state sprite-swap (two mirror-paired strip cells + stateAlign). Read from
@@ -108,7 +111,8 @@ def _exclusive_blob_assign(mask2d):
         dists = np.sqrt(((med[None, :] - COLS) ** 2).sum(1))
         bw = int(xs.max() - xs.min()) + 1; bh = int(ys.max() - ys.min()) + 1
         elong = max(bw, bh) / max(1, min(bw, bh))
-        blobs.append((c, len(xs), dists, elong))
+        cx, cy = float(xs.mean()) / MW, float(ys.mean()) / MH
+        blobs.append((c, len(xs), dists, elong, bw, bh, cx, cy))
     if not blobs: return out
     # ROLE-SIZE TIE-BREAK for a genuine colour near-tie (myst-arcanum: one blob measured 69.9
     # to 'vol' and 75.2 to 'repeat' -- a 7% gap, essentially a coin flip on colour alone,
@@ -121,7 +125,7 @@ def _exclusive_blob_assign(mask2d):
     # resolve) and use it as a bounded nudge -- never enough to override a clear match, only to
     # break a close one.
     role_sizes = {}
-    for c, sz, dists, elong in blobs:
+    for c, sz, dists, elong, bw, bh, cx, cy in blobs:
         order = np.argsort(dists)
         # "unambiguous" = a clear GAP to the runner-up (relative separation), not an absolute
         # distance cutoff — a heavily-shaded mask.png can push EVERY match past a fixed bar
@@ -134,12 +138,71 @@ def _exclusive_blob_assign(mask2d):
     # controls to resist a single outlier — playpause is legitimately drawn larger than its
     # sibling buttons, and with only 2 samples that outlier IS the median.
     role_med = {r: float(np.median(v)) for r, v in role_sizes.items() if len(v) >= 3}
+
+    # DEFSZ HARD SIZE-SANITY GATE (2026-07-12, mapping-audit fix). role_med above is derived
+    # from THIS skin's own blobs and needs >=3 "unambiguous" (gap>40) samples to engage at all
+    # -- exactly the condition that fails on a heavily-confused skin where MOST blobs are
+    # themselves ambiguous, i.e. precisely when a size sanity check is needed most. RES['defsz']
+    # is a genskin.py-computed, GENERATION-TIME constant (not derived from detection), so it's
+    # immune to that circularity. Measured across the full 8-skin audit sample: every legitimate
+    # BUTTON-role match's diam/DEFSZ ratio fell in 0.5-1.18x and every legitimate KNOB-role
+    # match fell in 0.9-1.55x, with ZERO exceptions -- so a generous band around that (below)
+    # rejects only genuine category errors, never stylistic variance. SLIDER is excluded on
+    # purpose: DEFSZ['seek'] describes the loose THUMB sprite, not the elongated device-band
+    # GROOVE, which legitimately measures 6-10x that number on every skin including the 4
+    # "perfect" ones (diablo-gothic 9.9x, fa-pod 8.5x, fallout-vault 8.4x, n64-cutscene 6.4x --
+    # gating slider here would break every passing skin). TOGGLE is excluded too: a lever/rocker
+    # shuffle can legitimately run 2-3x wider than a plain icon button -- biomech-giger's
+    # shuffle, confirmed CORRECT by the VLM audit, measured 2.6x. Caught: wc-goldshield's
+    # "playpause" confidently colour-matched (d=14.6) a 743px ALBUM-ART SCREEN merely shaded
+    # close to playpause's magenta key (orchid vs magenta differ by only 128 in one channel) --
+    # 1.86x the button default, outside the observed range -- while the genuinely button-sized
+    # second candidate (244px, ratio 0.61, d=26.1) sat unclaimed.
+    #
+    # SOFT, not a hard reject (2026-07-12 wmp-vario fix): the gate is a large additive PENALTY in
+    # the cost, never a `continue` that drops the candidate. Reason -- a hard threshold cannot
+    # separate wc-goldshield's WRONG album-screen match (ratio 1.86) from wmp-vario's genuinely
+    # CORRECT `prev` button, which that skin simply draws LARGE (ratio 1.76): the two ratios are
+    # nearly identical, so any fixed cutoff either lets the screen through or rejects the real
+    # button (the latter is what a 1.6 cap did -- it excluded wmp-vario's prev blob entirely,
+    # forcing prev onto a seek-coloured blob). A soft penalty lets GLOBAL optimization make the
+    # right call from CONTEXT instead: wc-goldshield's playpause has a better-sized alternative
+    # (the 244px real button) so the penalized screen loses to it; wmp-vario's prev has NO
+    # smaller alternative, so its penalized-but-only-good-candidate blob still wins. Same signal,
+    # decided by whether a size-appropriate competitor actually exists -- which is the real
+    # discriminator, not the ratio in isolation.
+    SIZE_GATE = {"button": (0.4, 1.6), "knob": (0.55, 2.1)}
+    SIZE_PENALTY = 60.0                       # > any wrong-vs-right colour-distance gap observed
+    def _size_ok(role, keyname, bw, bh):
+        band = SIZE_GATE.get(role)
+        if not band: return True
+        exp = DEFSZ.get(keyname)
+        if not exp: return True
+        ratio = max(bw, bh) / max(1.0, exp * MW)
+        return band[0] <= ratio <= band[1]
+
+    # TEMPLATE-POSITION tie-break -- TRIED AND REMOVED (2026-07-12). A soft nudge toward each
+    # control's blueprint-declared slot was added here, then reverted after the before/after
+    # audit showed it REGRESSED fa-pod (10->8): the model painted fa-pod's shuffle at x=0.719
+    # but the template declares 0.6, and the nudge dragged shuffle onto a WRONG blob at 0.536
+    # (closer to 0.6) even though the 0.719 detection was correct. That is exactly the
+    # ai-image-coords-rule §2 antipattern -- a DECLARED signal overriding correct detection when
+    # the model drifted from the template -- so the declared position is not trustworthy as a
+    # placement tie-break. The load-bearing fixes (global Hungarian assignment + DEFSZ size
+    # gate) stand on their own; the template nudge is not re-added.
+
     cands = []
-    for c, sz, dists, elong in blobs:
-        order = np.argsort(dists)[:3]                 # keep top-3 keys/blob so greedy can fall
-        for ki in order:                               # through when the #1 pick is taken
+    for c, sz, dists, elong, bw, bh, cx, cy in blobs:
+        order = np.argsort(dists)[:4]                 # keep top-4 keys/blob so the optimal
+        for ki in order:                               # solver has real alternatives to pick from
             base = float(dists[ki])
-            role = ROLES.get(NAMES[int(ki)])
+            if base > 170: continue                     # sanity ceiling on the RAW colour distance
+                                                          # (never the adjusted score) -- unrelated
+                                                          # blob/key stays unrelated regardless of size
+            keyname = NAMES[int(ki)]
+            role = ROLES.get(keyname)
+            size_ok = _size_ok(role, keyname, bw, bh)
+            adj_size = 0.0 if size_ok else SIZE_PENALTY   # soft penalty, not a hard drop
             if role in role_med:
                 rel = abs(sz - role_med[role]) / role_med[role]
                 adj = min(40.0, rel * 60.0) - 8.0        # good size match => bonus; bad => penalty
@@ -163,16 +226,74 @@ def _exclusive_blob_assign(mask2d):
             # the elongated-bar/pill prior below, which is only true for a REAL track/housing.
             if (role == "slider" or (role == "toggle" and not SHUFFLE_BTN)) and elong < 1.8:
                 adj += 80.0
-            cands.append((base + adj, base, c, int(ki)))
-    cands.sort(key=lambda t: t[0])
-    claimed_blob, claimed_key = set(), set()
-    for _score, dist, c, ki in cands:
-        if dist > 170: break                        # sanity ceiling (on the RAW colour distance,
-                                                       # never on the adjusted score) -- unrelated
-                                                       # blob/key stays unrelated regardless of size
-        if c in claimed_blob or ki in claimed_key: continue
-        claimed_blob.add(c); claimed_key.add(ki)
+            cands.append((base + adj + adj_size, base, c, int(ki)))
+    if not cands: return out
+
+    # HYBRID confident-lock + GLOBAL OPTIMAL exclusive assignment (2026-07-12, mapping-audit fix,
+    # DOMINANT root cause). The previous pass claimed pairs GREEDILY in ascending adjusted-score
+    # order: locally optimal only, so a blob whose single best key is already taken by a
+    # slightly-better rival is stuck with whatever's left even when a full re-shuffle scores lower
+    # overall. That's exactly the shape of the mapping audit's dominant failure
+    # (prev/next/repeat/queue/shuffle WRONG-CONTROL on 28-42% of the roster, almost always a
+    # one-slot cyclic handoff among AMBIGUOUS mid-distance blobs). A true minimum-cost bipartite
+    # matching (Hungarian / linear_sum_assignment) reconciles the whole roster jointly and fixes
+    # that -- BUT a *pure* global optimum has its own failure mode, confirmed on wmp-vario in the
+    # before/after audit: it will SACRIFICE a genuinely confident colour match (prev->its own
+    # d=6.2 blob, next->its own d=9.1 blob) to lower the GLOBAL sum, swapping them onto worse
+    # blobs. Greedy never does that (it locks the confident matches first); Hungarian does.
+    #
+    # Hybrid keeps both properties: (1) PRE-LOCK every blob whose best key is an UNAMBIGUOUS,
+    # TIGHT winner -- small absolute distance AND a clear gap to its own runner-up -- greedily by
+    # ascending distance, so a confident match can never be traded away; then (2) run the
+    # reject-padded Hungarian ONLY over the blobs and keys still unclaimed, so the genuinely
+    # ambiguous subset (the cyclic-handoff cases) is still globally optimized. The reject dummies
+    # (cost = the same 170 raw-distance sanity ceiling) let the solver leave a genuinely unrelated
+    # blob or key unassigned, exactly like the old post-hoc `dist > 170` cutoff did.
+    CONF_DIST, CONF_GAP = 35.0, 45.0        # tight winner + clear separation from its own #2 key
+    locked_blob, locked_key = {}, set()
+    conf = []
+    for c, sz, dists, elong, bw, bh, cx, cy in blobs:
+        order = np.argsort(dists)
+        best = int(order[0]); bd = float(dists[best])
+        gap = float(dists[order[1]] - dists[order[0]]) if len(order) >= 2 else 1e9
+        # Lock ONLY a tight+separated AND size-plausible best match. The size check is what stops
+        # wc-goldshield's oversized album-screen blob (raw d=14.6 to playpause, gap 107 -- tight
+        # and separated, so it WOULD lock) from confidently claiming playpause: it fails the size
+        # band (1.86x), so it is left for the penalized Hungarian remainder where the real
+        # button-sized playpause blob outbids it. A legit big button (wmp-vario prev, 1.76x) also
+        # skips the lock for the same reason, but has no competitor in the remainder so it still
+        # wins there -- exactly the context-dependent behaviour the soft penalty is designed for.
+        best_role = ROLES.get(NAMES[best])
+        if bd < CONF_DIST and gap > CONF_GAP and _size_ok(best_role, NAMES[best], bw, bh):
+            conf.append((bd, c, best))
+    for bd, c, ki in sorted(conf):
+        if c in locked_blob or ki in locked_key: continue
+        locked_blob[c] = ki; locked_key.add(ki)
         out[lbl == c] = ki
+
+    rem = [(score, dist, c, ki) for score, dist, c, ki in cands
+           if c not in locked_blob and ki not in locked_key]
+    if rem:
+        blob_ids = sorted({c for _, _, c, _ in rem})
+        key_ids = sorted({ki for _, _, _, ki in rem})
+        bi = {c: i for i, c in enumerate(blob_ids)}
+        kj = {ki: j for j, ki in enumerate(key_ids)}
+        nb, nk = len(blob_ids), len(key_ids)
+        BIG, REJECT = 1e6, 170.0
+        cost = np.full((nb, nk), BIG)
+        for score, dist, c, ki in rem:
+            i, j = bi[c], kj[ki]
+            if score < cost[i, j]: cost[i, j] = score
+        full = np.full((nb + nk, nk + nb), BIG)
+        full[:nb, :nk] = cost
+        for i in range(nb): full[i, nk + i] = REJECT      # blob i's own reject-dummy column
+        for j in range(nk): full[nb + j, j] = REJECT       # key j's own reject-dummy row
+        full[nb:, nk:] = 0.0                                # dummy<->dummy pairing is free
+        ri, ci = linear_sum_assignment(full)
+        for r, cidx in zip(ri, ci):
+            if r < nb and cidx < nk and full[r, cidx] < BIG:
+                c = blob_ids[r]; ki = key_ids[cidx]
+                out[lbl == c] = ki
     return out
 assign[_devrows] = _exclusive_blob_assign(_sat2d & _devrows)[_devrows]
 
@@ -262,43 +383,158 @@ for i, name in enumerate(NAMES):
 # edge first) -- a hand-rolled mean-gradient rescorer was tried and LOST to organic body
 # texture (biomech's rib/spine relief scored higher than the real dial by raw Sobel
 # magnitude); the accumulator order was correct on the first candidate and is trusted as-is.
-for _kn in KNOBS:
-    _kr = regs.get(_kn)
-    if _kr and _kr.get("device"): continue
+def _find_knob_circle(exclude_names=(), top_k=1):
+    """Run the Hough circular-rim search over the device band, excluding any control's device
+    box in `exclude_names` from the caller's claimed-territory pad (so a control being RESCUED
+    can reclaim its own -- invalid -- former territory, not just everyone else's). Returns the
+    first `top_k` unclaimed candidates, in Hough's own accumulator order, as a list of
+    (cx, cy, r) in paint.png px."""
     _paint_for_knob = np.asarray(Image.open(os.path.join(OUT, "paint.png")).convert("RGB"))
     _kPH, _kPW = _paint_for_knob.shape[:2]
     _kband = int(_kPH * DEVF)
-    if _kband <= 40: continue
+    if _kband <= 40: return []
     _kgray = cv2.cvtColor(_paint_for_knob[:_kband], cv2.COLOR_RGB2GRAY)
     _kblur = cv2.medianBlur(_kgray, 7)
     _kminR, _kmaxR = max(8, int(_kband * 0.04)), max(16, int(_kband * 0.20))
     _claimed_px = []
     for _nm, _rv in regs.items():
+        if _nm in exclude_names: continue
         if _rv and _rv.get("device"):
             _x, _y, _w, _h = _rv["device"]
             _claimed_px.append((_x * _kPW, _y * _kPH, (_x + _w) * _kPW, (_y + _h) * _kPH))
     _circ = cv2.HoughCircles(_kblur, cv2.HOUGH_GRADIENT, dp=1.2, minDist=_kminR * 2,
                                param1=90, param2=45, minRadius=_kminR, maxRadius=_kmaxR)
-    _kwin = None
-    if _circ is not None:
-        for _cx, _cy, _cr in _circ[0]:
-            _hit = False
-            for (_x0, _y0, _x1, _y1) in _claimed_px:
-                _pw, _ph = (_x1 - _x0) * 0.15, (_y1 - _y0) * 0.15
-                if _x0 - _pw <= _cx <= _x1 + _pw and _y0 - _ph <= _cy <= _y1 + _ph:
-                    _hit = True; break
-            if not _hit:
-                _kwin = (float(_cx), float(_cy), float(_cr)); break
-    if _kwin:
-        _cx, _cy, _cr = _kwin
-        _kbx = [(_cx - _cr) / _kPW, (_cy - _cr) / _kPH, 2 * _cr / _kPW, 2 * _cr / _kPH]
+    if _circ is None: return []
+    out = []
+    for _cx, _cy, _cr in _circ[0]:
+        _hit = False
+        for (_x0, _y0, _x1, _y1) in _claimed_px:
+            _pw, _ph = (_x1 - _x0) * 0.15, (_y1 - _y0) * 0.15
+            if _x0 - _pw <= _cx <= _x1 + _pw and _y0 - _ph <= _cy <= _y1 + _ph:
+                _hit = True; break
+        if not _hit:
+            out.append((float(_cx), float(_cy), float(_cr)))
+            if len(out) >= top_k: break
+    return out
+
+
+def _knob_rim_score(cx, cy, r, paint_gray, dev_h):
+    """Material-agnostic circularity score: mean gradient magnitude sampled around the given
+    circle's own perimeter, relative to the device band's own typical gradient level (a
+    percentile of the band, not an absolute brightness/edge constant -- works identically on a
+    bright dial over a dark body or a dark dial over a light one)."""
+    gyy, gxx = np.gradient(paint_gray.astype(float))
+    gmag = np.hypot(gxx, gyy)
+    ang = np.linspace(0, 2 * np.pi, 72, endpoint=False)
+    xs = (cx + r * np.cos(ang)).astype(int); ys = (cy + r * np.sin(ang)).astype(int)
+    H, W = paint_gray.shape
+    ok = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H)
+    if ok.sum() < 20: return 0.0, 1.0
+    rim = float(gmag[ys[ok], xs[ok]].mean())
+    band_typ = float(np.percentile(gmag[:max(1, int(dev_h))], 75)) if dev_h > 40 else 1.0
+    return rim, max(1.0, band_typ)
+
+
+for _kn in KNOBS:
+    _kr = regs.get(_kn)
+    _kbx = None
+    if not (_kr and _kr.get("device")):
+        # --- KNOB CIRCLE FALLBACK (2026-07-12, round-4 fix): biomech-giger's vol knob is
+        # clearly PAINTED (a big tick-marked rotary dial) but mask.png never carries a
+        # distinguishable guide-colour blob there at all -- confirmed by direct measurement:
+        # zero mask pixels within the assign-gate's own colour-distance threshold anywhere near
+        # the painted dial, on EITHER a dark ("dark carapace") or light backdrop, so neither the
+        # exclusive-blob-assign above nor hue-recovery (which still needs a mask.png guide pixel
+        # to start from) can ever find it -- there is no colour to chase, regardless of
+        # luminance. A real knob is still a strong CIRCULAR RIM/tick-ring in the PAINT itself
+        # irrespective of whether it's a bright dial on a dark body or a dark dial on a light
+        # one -- so this is a last-resort, paint-only fallback: Hough's gradient accumulator
+        # (relative edge strength around a circle, not an absolute brightness cutoff) finds
+        # circular rims material-agnostically. Restricted to KNOB roles with NO device after
+        # every colour-based attempt above; searches only the device band; excludes any pixel
+        # area already claimed by another detected control (15% pad) so it can't steal a
+        # button/screen. Candidates are taken in Hough's own accumulator order (strongest
+        # circular edge first) -- a hand-rolled mean-gradient rescorer was tried and LOST to
+        # organic body texture (biomech's rib/spine relief scored higher than the real dial by
+        # raw Sobel magnitude); the accumulator order was correct on the first candidate and is
+        # trusted as-is.
+        _cands = _find_knob_circle()
+        if _cands:
+            _cx, _cy, _cr = _cands[0]
+            print(f"[knob-circle-fallback] {_kn}: no guide-colour blob anywhere -- found painted "
+                  f"circular rim at ({_cx:.0f},{_cy:.0f}) r={_cr:.0f}px")
+            _kbx = _cands[0]
+        else:
+            print(f"[knob-circle-fallback] {_kn}: still no device (no unclaimed circular rim found)")
+    elif not _kr.get("paintCircleFallback"):
+        # --- KNOB CIRCULARITY VALIDATION (2026-07-12, mapping-audit investigation, DIAGNOSTIC
+        # ONLY -- see docs/experiments/2026-07-12-knob-rescue-attempt.md for the full trace).
+        # The fallback above only fires when NO device was found at all -- but the mapping
+        # audit's "vol MISSED" claims on wmp-quicksilver/fallout-pipboy/ps1-crunchy/wmp-vario all
+        # already had *a* device from the colour/hue-recovery path above. Investigating each: on
+        # wmp-quicksilver and fallout-pipboy the CURRENT device is a genuine, correctly-placed
+        # tick-marked knob SOCKET (visually confirmed) -- the VLM's "missed" verdict there is a
+        # misreading of this pipeline's socket+separately-biref-cut-cap architecture, not an
+        # extraction bug, so those two need no fix. ps1-crunchy's current device IS genuinely
+        # wrong (confirmed: flat screen glass, zero circular structure) and its real socket is a
+        # small ~230px-radius octagonal recess elsewhere. An auto-RESCUE was attempted (Hough
+        # circular-rim search + DEFSZ size gate, mirroring the zero-signal fallback below) and
+        # rejected after empirical testing: on ps1-crunchy's weathered-metal material, Hough's
+        # accumulator consistently favours large false circles that coincidentally run across
+        # several buttons' sharp edges over the real socket's own softer, faceted rim -- even
+        # size-gating the candidates only ever surfaced ANOTHER wrong answer (once a
+        # button-spanning circle, once the shuffle button itself), never the true socket, which
+        # Hough never proposed as a candidate at all under these params. Per verify-outputs-rule
+        # (don't ship an unverified "fix"): a heuristic that reliably trades one wrong answer for
+        # a DIFFERENT wrong one is not a fix. What's kept: the rim-based VALIDATION signal itself
+        # (real, useful) as a non-destructive diagnostic flag for downstream gates / human review
+        # -- it correctly distinguishes the 2 legitimate sockets above from ps1-crunchy's screen-
+        # glass mismatch. No automatic replacement is performed.
+        _paint_for_knob = np.asarray(Image.open(os.path.join(OUT, "paint.png")).convert("RGB"))
+        _kPH, _kPW = _paint_for_knob.shape[:2]
+        _kgray_full = cv2.cvtColor(_paint_for_knob, cv2.COLOR_RGB2GRAY)
+        _dvc = _kr["device"]
+        _dcx = (_dvc[0] + _dvc[2] / 2) * _kPW; _dcy = (_dvc[1] + _dvc[3] / 2) * _kPH
+        _dr = max(_dvc[2] * _kPW, _dvc[3] * _kPH) / 2
+        _rim, _typ = _knob_rim_score(_dcx, _dcy, _dr, _kgray_full, int(_kPH * DEVF))
+        if _rim < 1.4 * _typ:
+            regs[_kn]["circularityFlag"] = True
+            print(f"[knob-validate] {_kn}: WARNING -- existing device (rim={_rim:.1f} vs "
+                  f"band-typ {_typ:.1f}) shows no real circular rim; likely mismatched onto a "
+                  f"screen/decoration, but no reliable auto-rescue exists on this material -- "
+                  f"flagged for review, left as-is")
+    if _kbx:
+        _cx, _cy, _cr = _kbx
+        _paint_for_knob = np.asarray(Image.open(os.path.join(OUT, "paint.png")).convert("RGB"))
+        _kPH, _kPW = _paint_for_knob.shape[:2]
+        _box = [(_cx - _cr) / _kPW, (_cy - _cr) / _kPH, 2 * _cr / _kPW, 2 * _cr / _kPH]
         regs[_kn] = regs.get(_kn) or {"device": None, "strip": []}
-        regs[_kn]["device"] = _kbx
+        regs[_kn]["device"] = _box
         regs[_kn]["paintCircleFallback"] = True
-        print(f"[knob-circle-fallback] {_kn}: no guide-colour blob anywhere -- found painted "
-              f"circular rim at {[round(v,3) for v in _kbx]} (r={_cr:.0f}px)")
-    else:
-        print(f"[knob-circle-fallback] {_kn}: still no device (no unclaimed circular rim found)")
+
+# --- SEEK-SLOT PAINT FALLBACK -- INVESTIGATED, NOT SHIPPED AS AN AUTO-FIX (2026-07-12,
+# mapping-audit root cause #3). Tried a knob-circle-fallback analogue for SLIDER: relative-
+# luminance (darkest ~35th percentile of the device band, never an absolute constant) connected
+# components, elongation >=3x, excluding already-claimed territory. Empirically it does NOT
+# generalize on this ornate/organic roster and was reverted per verify-outputs-rule (a heuristic
+# that reliably swaps one wrong answer for a different wrong one is not a fix): on
+# biomech-giger (regions.json seek == null, zero guide-colour pixels anywhere) it confidently
+# found and would have shipped a DECORATIVE ORGANIC TUBE/CABLE at the device's bottom edge --
+# visually confirmed via a full-res crop, not a groove at all -- while direct visual inspection
+# of the whole device shows biomech-giger's model never painted a seek groove anywhere: this
+# specific skin's failure is a genuine PAINT-SIDE omission (generation-spend-rule §1 territory --
+# needs a re-roll, not extraction code) and no shape heuristic can recover a control that was
+# never drawn. Conversely on fa-sky (audit: "the actual seek bar is the long diagonal slot to
+# its left" -- confirmed visually, a real dark diagonal groove exists) the SAME detector found
+# ZERO candidates at all -- it never even reaches this fallback because fa-sky's seek key
+# already carries *a* (wrong) device from the colour path, and even a bypassed direct run found
+# no matching component, so the detector doesn't reliably find genuine slots either. Two
+# skins, two different failure directions (false positive / false negative) is exactly the
+# "smart step that's great then broken" pattern restraint-rule and ai-image-coords-rule §2 warn
+# against, versus the "deterministic baseline that's always fine" of simply leaving seek
+# undetected for the existing gate (`reasons=['missing:seek']`) to flag honestly. Left
+# unimplemented; a real fix needs either a stronger geometric prior (groove shape, not just dark
+# +elongated) or is genuinely a paint-defect issue for the affected skins.
 
 # --- MASK IS A GUIDE: detect real painted PARTS in the strip band as fallback for omitted cells
 paint = np.asarray(Image.open(os.path.join(OUT, "paint.png")).convert("RGB"))
@@ -454,8 +690,7 @@ if os.path.exists(_mp):
             _holes.append((float(_hxs.mean()), float(_hys.mean()), float(_dt.max())))
 
 # template fallback (templated mode only) for a cell the mask omitted
-template = RES.get("template", {})
-DEFSZ = RES.get("defsz", {})
+template = RES.get("template", {})     # DEFSZ moved up near TEMPLATED (used earlier by the size gate)
 if TEMPLATED:
     for k in list(SP) + list(HB):                # buttons too: an omitted mask blob still gets a hotspot
         r = regs.get(k)
