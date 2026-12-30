@@ -582,6 +582,7 @@ function SliderArc({ r, ps }: { r: Region; ps: PlayerState }) {
       <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
         <path className="arc-rail" d={`M ${sx} ${sy} A ${R} ${R} 0 ${large} 1 ${ex} ${ey}`} />
         <path className="arc-fill" d={`M ${sx} ${sy} A ${R} ${R} 0 ${a1 - a0 > 180 && value > 0.5 ? 1 : 0} 1 ${tx} ${ty}`} />
+        <path className="arc-grip" d={`M ${sx} ${sy} A ${R} ${R} 0 ${large} 1 ${ex} ${ey}`} />
         <circle className="arc-thumb" cx={tx} cy={ty} r="4.6" />
       </svg>
     </div>
