@@ -397,6 +397,8 @@ body {
 
 /* top-bar action cluster: Spotify pill + "＋ skin" */
 .m-topbar-actions { display: inline-flex; align-items: center; gap: 8px; }
+.m-menu[role="switch"] { width: 44px; padding: 0; justify-content: center; }
+@media (max-width: 380px) { .m-topbar { padding: 0 8px; } .m-topbar-actions { gap: 5px; } }
 
 /* the Share button (ExportGifButton) — neutralize its fixed positioning; a
    prominent LABELLED pill (glyph + "Share") in the bar */
