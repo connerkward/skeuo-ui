@@ -33,6 +33,7 @@ const sweep = (ms, e = { isTrusted: true, pointerId: 1 }) => {
 
 test("changes without a finger on the control are silent", () => {
   assert.equal(count(() => sweep(2000)), 0, "value moved, nothing held");
+  assert.equal(count(() => turn({ isTrusted: true, pointerId: 1 }, 0, 1)), 0, "value jumped, nothing held");
   assert.equal(count(() => { down("knob"); up(); }), 0, "a knob only touched");
   assert.equal(count(() => sweep(2000)), 0, "value moves on after the release");
   assert.equal(count(() => { down("button", { isTrusted: false }); up(); }), 0, "scripted press");
