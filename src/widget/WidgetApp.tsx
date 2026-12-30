@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from "react";
 import { Composite } from "../player/Composite";
+import { ControlSoundSwitch } from "../player/ControlSoundSwitch";
 import { playerTemplate } from "../template/winamp-layout";
 import { skinList } from "../player/skins";
 import { useSpotify } from "../spotify/useSpotify";
@@ -63,7 +64,7 @@ export default function WidgetApp() {
       {/* grabbing the skin BODY (flesh between controls) drags the OS window;
           controls opt out via NO_DRAG in drag.ts so they stay clickable */}
       <div className="widget-stage">
-        <Composite template={playerTemplate} skinId={skinId} spotifyDrive={drive} />
+        <Composite template={playerTemplate} skinId={skinId} spotifyDrive={drive} sounds />
       </div>
     </div>
   );
@@ -109,6 +110,7 @@ function WidgetBar({ skinName, status, configured, onConnect }: {
         <span className="wb-dot" data-status={status} />
         {label}
       </button>
+      <ControlSoundSwitch className="wb-close wb-sound" />
       {isTauri() && (
         <button className="wb-close" onClick={hide} title="Hide to menu bar">×</button>
       )}

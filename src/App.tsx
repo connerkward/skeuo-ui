@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Composite } from "./player/Composite";
+import { ControlSoundSwitch } from "./player/ControlSoundSwitch";
 import { SkinThumb } from "./player/SkinThumb";
 import { skinFont, skinFontStyle, ensureGoogleFont, isFontReady, preloadSkinFonts } from "./player/skinFonts";
 import { useDocumentPip } from "./player/useDocumentPip";
@@ -274,6 +275,7 @@ export default function App() {
             <button className="m-menu" onClick={() => setSkinId(visible[0].id)} aria-label="Back to skins">← skins</button>
             <h1 className="m-title">{activeRuntime.name}</h1>
             <div className="m-topbar-actions">
+              <ControlSoundSwitch className="m-menu" />
               {ownerKey && (
                 <button className="m-menu" onClick={() => publish(activeRuntime)}
                   disabled={publishing === activeRuntime.id || publishedIds.has(activeRuntime.id)}>
@@ -285,7 +287,7 @@ export default function App() {
           </header>
           <div className="m-stage">
             <div className="m-page">
-              <Composite template={playerTemplate} skinId={skinId} runtime={runtimeView} spotifyDrive={spotifyDrive} />
+              <Composite template={playerTemplate} skinId={skinId} runtime={runtimeView} spotifyDrive={spotifyDrive} sounds />
             </div>
           </div>
         </div>
@@ -347,6 +349,7 @@ export default function App() {
             title="Show the control template (wireframe) over the skin">
             <WireIcon /> Template view
           </button>
+          <ControlSoundSwitch className="tb-btn" label="Control sounds" />
           {CONNECT_ENABLED && (
             <button className={`tb-btn ${sp.status === "connected" ? "on" : ""}`}
               onClick={() => setPanel("connect")} title="Drive the player with your Spotify">
@@ -490,6 +493,7 @@ export default function App() {
             showWireframe={wire}
             runtime={runtimeView}
             spotifyDrive={spotifyDrive}
+            sounds
           />
         </div>,
         pip.pipWindow ? pip.pipWindow.document.body : pipHost,

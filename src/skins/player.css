@@ -55,7 +55,7 @@
 .flipsw.sp-sw { container-type: size; position: relative; }
 /* the sprite IS the labelled switch — fill the entire allotted slot, no text */
 .flipsw.sp-sw .fsw-label { display: none; }
-.sp-sw-stack { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-sw-stack { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .16s cubic-bezier(.3, 1.5, .5, 1); }
 .sp-sw-img {
   /* FILL the allotted slot exactly — the sprite is a switch-in-a-bezel sized to
      the region box, so it sits crisply in its slot edge-to-edge, no overhang. */
@@ -66,7 +66,7 @@
 .flipsw.sp-sw .sp-sw-img.on { opacity: 0; }
 .flipsw.sp-sw[data-on="true"] .sp-sw-img.on { opacity: 1; }
 .flipsw.sp-sw[data-on="true"] .sp-sw-img.off { opacity: 0; }
-.flipsw.sp-sw:active .sp-sw-stack { transform: scale(.96); }
+.flipsw.sp-sw:is(:active, [data-held]) .sp-sw-stack { transform: scale(.96); }
 
 /* sprite knob: STATIC cap art (lighting never rotates) + a live pointer that
    orbits the exact center. Both absolutely centered in the well. */
@@ -108,7 +108,7 @@
 
 /* sprite button: AI face + glyph on top; press depresses the art */
 .tbtn.sp-btn { text-shadow: 0 1px 1px rgba(0,0,0,.7); }
-.tbtn.sp-btn:active { transform: translateY(1px) scale(.97); filter: brightness(.82); box-shadow: none; }
+.tbtn.sp-btn:is(:active, [data-held]) { transform: translateY(max(1px, 2.5%)) scale(.955); filter: brightness(.82); box-shadow: none; }
 
 .title-text {
   font-size: 2.1cqw; letter-spacing: 1.4px; text-transform: uppercase;
@@ -193,7 +193,7 @@
   background: var(--btn-bg);
   border-radius: var(--btn-radius, 3px);
   box-shadow: var(--btn-shadow);
-  transition: filter .07s, transform .06s, box-shadow .07s;
+  transition: filter .12s, transform .16s cubic-bezier(.3, 1.5, .5, 1), box-shadow .12s;   /* the way back up */
 }
 .tbtn { font-size: 2.7cqw; }
 /* drawn transport icons: identical metrics across the row; engraved relief.
@@ -330,11 +330,13 @@
 
 .toggle, .btn { font-size: 1.95cqw; }
 .tbtn:hover, .toggle:hover, .btn:hover { filter: brightness(1.1); }
-.tbtn:active, .toggle:active, .btn:active {
+.tbtn:is(:active, [data-held]), .toggle:active, .btn:active {
   transform: translateY(1px);
   box-shadow: var(--btn-shadow-active, inset 0 2px 5px rgba(0,0,0,.6));
   filter: brightness(.9);
 }
+
+.tbtn:is(:active, [data-held]), .sp-sw:is(:active, [data-held]) .sp-sw-stack { transition-duration: .03s; }                      /* the way down */
 
 .toggle[data-on="true"] {
   color: var(--toggle-on-ink, #fff);
@@ -368,7 +370,7 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 9px var(--sw-glow, rgba(45,255,110,.85)),
               0 1px 2px rgba(0,0,0,.6);
 }
-.flipsw:active .fsw-bat { filter: brightness(.9); }
+.flipsw:is(:active, [data-held]) .fsw-bat { filter: brightness(.9); }
 .fsw-label {
   font-size: 1.55cqw; letter-spacing: .3px; line-height: 1; font-weight: 700;
   color: var(--toggle-ink, var(--ink)); opacity: .85; white-space: nowrap;
@@ -387,7 +389,7 @@
    momentary dark inset over the region */
 .tbtn.sprited:active, .btn.sprited:active,
 .toggle.sprited:active,
-.tbtn.baked:active {
+.tbtn.baked:is(:active, [data-held]) {
   transform: none;
   background: rgba(0,0,0,.26);
   box-shadow: inset 0 2px 5px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.3);
@@ -404,8 +406,8 @@
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center;
 }
-.tbtn.baked:active .press-ink { opacity: 1; }
-.tbtn.baked.masked:active { background: transparent; box-shadow: none; }
+.tbtn.baked:is(:active, [data-held]) .press-ink { opacity: 1; }
+.tbtn.baked.masked:is(:active, [data-held]) { background: transparent; box-shadow: none; }
 .toggle.sprited[data-on="true"] {
   background: transparent;
   filter: brightness(1.12) drop-shadow(0 0 6px var(--toggle-on-spark, rgba(120,255,160,.85)));
@@ -530,6 +532,9 @@
   box-shadow: var(--toggle-on-glow, none);
 }
 .seg:hover { filter: brightness(1.12); }
+.seg > span { transition: transform .12s; }
+.seg:is(:active, [data-held]) { filter: brightness(.85); }
+.seg:is(:active, [data-held]) > span { transform: translateY(1px); transition-duration: .03s; }
 .segmented.baked { background: transparent; box-shadow: none; }
 .segmented.baked .seg { color: transparent; border-right: 0; border-radius: var(--btn-radius, 4px); }
 /* indicate the active segment with a soft skin-tinted glow + ring over the
@@ -546,6 +551,16 @@
   background: var(--toggle-on-spark, #fff);
   box-shadow: 0 0 6px var(--toggle-on-spark, #fff);
 }
+
+/* the grip answers in the same frame the finger lands: it seats into its track and catches the light */
+.thumb, .arc-thumb, .xy-puck, .bolt-thumb { transition: scale .14s, filter .14s; }
+.sk-slider-h[data-held] .thumb, .sk-slider-v[data-held] .thumb, .sk-slider-path[data-held] .bolt-thumb, .xy[data-held] .xy-puck {
+  scale: .93; filter: brightness(1.22); transition-duration: .03s;
+}
+.sk-slider-arc[data-held] .arc-thumb { scale: .86; transition-duration: .03s; }   /* keeps its own glow */
+.sk-slider-arc .arc-thumb { transform-box: fill-box; transform-origin: center; }
+.sp-knob { transition: box-shadow .16s; }
+.sp-knob:is(:active, [data-held]) { box-shadow: 0 2px 6px rgba(0,0,0,.8); transition-duration: .03s; }
 
 /* xy pad */
 .xy {

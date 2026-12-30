@@ -5,6 +5,7 @@ import { usePlayer, type PlayerState } from "./usePlayer";
 import { Visualizer } from "./Visualizer";
 import { buildSpline, splineAt, splineProject } from "./spline";
 import { layerUrl, skinHas, skinBaked, skinTemplateUrl, skinStyle, skinLive, skinSprites, skinMolded, spriteUrl } from "./skins";
+import { notched, press, skinMaterial, turn } from "./controlSound";
 import type { SkinMaskAlign } from "../generate/maskAlign";
 import type { SpotifyDrive } from "../spotify/useSpotify";
 
@@ -35,6 +36,8 @@ interface Props {
   templateOverride?: Template;
   // when present, the skin drives REAL Spotify playback (see useSpotify)
   spotifyDrive?: SpotifyDrive | null;
+  // controls sound under the finger; only where the switch for it is on screen
+  sounds?: boolean;
 }
 
 // The runtime compositor. Reads the template and positions every region at its
@@ -42,7 +45,7 @@ interface Props {
 // live widgets always line up. Sprite regions show baked art (or a CSS
 // fallback); dynamic regions render live React; decoration regions are baked-
 // only (no runtime element).
-export function Composite({ template, skinId, showWireframe, runtime, templateOverride, spotifyDrive }: Props) {
+export function Composite({ template, skinId, showWireframe, runtime, templateOverride, spotifyDrive, sounds }: Props) {
   const ps = usePlayer(skinId, spotifyDrive);
 
   // skins with an extracted layout fetch their own template at runtime.
@@ -98,6 +101,7 @@ export function Composite({ template, skinId, showWireframe, runtime, templateOv
     <div
       className={`player ${showWireframe ? "is-wireframe" : ""} ${hasFrame ? "has-frame" : ""} ${art ? "art" : ""}`}
       data-skin={styleId}
+      onPointerDown={sounds ? (e) => press(e, skinMaterial(skinId, styleId)) : undefined}
       style={{ aspectRatio: `${canvas.w} / ${canvas.h}`, transform: `translate(${pos.x}px, ${pos.y}px)` }}
     >
       {/* generated chrome as a transparent layer (lets each skin's silhouette differ) */}
@@ -468,18 +472,21 @@ function Segmented({ r, ps, baked }: { r: Region; ps: PlayerState; baked: boolea
 function Knob({ r, ps, skinId, rtSprites }: { r: Region; ps: PlayerState; skinId: string; rtSprites: boolean }) {
   const value = r.bind === "volume" ? ps.volume : r.bind === "balance" ? ps.balance : 0.5;
   const setV = r.bind === "volume" ? ps.setVolume : ps.setBalance;
-  const drag = useRef<{ y: number; v: number } | null>(null);
+  const drag = useRef<{ y: number; v: number; now: number } | null>(null);
   useEffect(() => {
     const m = (e: PointerEvent) => {
       if (!drag.current) return;
       const dv = (drag.current.y - e.clientY) / 140;       // drag up = increase
-      setV(Math.max(0, Math.min(1, drag.current.v + dv)));
+      const v = Math.max(0, Math.min(1, drag.current.v + dv));
+      turn(e, drag.current.now, v);
+      drag.current.now = v;
+      setV(v);
     };
     const u = () => (drag.current = null);
     window.addEventListener("pointermove", m); window.addEventListener("pointerup", u);
     return () => { window.removeEventListener("pointermove", m); window.removeEventListener("pointerup", u); };
   }, [setV]);
-  const angle = -135 + value * 270;
+  const angle = -135 + notched(value) * 270;
   if (skinSprites(skinId, rtSprites)) {
     // SPRITE knob, technique ② (lookdev 2026-07-01): the cap art ROTATES with the value, and a
     // FIXED radial specular overlay (`.sp-knob-spec`, NOT rotated) keeps the light source pinned
@@ -489,7 +496,7 @@ function Knob({ r, ps, skinId, rtSprites }: { r: Region; ps: PlayerState; skinId
     // tick is kept as a value cue for rotationally-symmetric caps.
     return (
       <div className="knob sp-knob" title={`${r.label}: ${(value * 100) | 0}%`}
-        onPointerDown={(e) => { drag.current = { y: e.clientY, v: value }; }}>
+        onPointerDown={(e) => { drag.current = { y: e.clientY, v: value, now: value }; }}>
         <div className="sp-knob-img" style={{ backgroundImage: `url(${spriteUrl(skinId, rtSprites ? r.id : "knob", rtSprites)})`, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", transform: `rotate(${angle}deg)` }} />
         <div className="sp-knob-spec" />
         <div className="sp-knob-ptr" style={{ transform: `rotate(${angle}deg)` }} />
@@ -499,7 +506,7 @@ function Knob({ r, ps, skinId, rtSprites }: { r: Region; ps: PlayerState; skinId
   }
   return (
     <div className="knob" title={`${r.label}: ${(value * 100) | 0}%`}
-      onPointerDown={(e) => { drag.current = { y: e.clientY, v: value }; }}>
+      onPointerDown={(e) => { drag.current = { y: e.clientY, v: value, now: value }; }}>
       <div className="knob-body">
         <div className="knob-ind" style={{ transform: `translateX(-50%) rotate(${angle}deg)` }} />
       </div>

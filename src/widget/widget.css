@@ -121,4 +121,6 @@ html.widget, html.widget body, html.widget #root {
   cursor: pointer;
   transition: background .15s, border-color .15s;
 }
-.wb-close:hover { background: rgba(216,72,58,.85); border-color: rgba(216,72,58,.9); }
+.wb-sound { padding: 0; }
+.wb-sound svg { width: 13px; height: 13px; }
+.wb-close:not(.wb-sound):hover { background: rgba(216,72,58,.85); border-color: rgba(216,72,58,.9); }

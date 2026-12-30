@@ -76,6 +76,10 @@ saw-chord pad → preamp → 10 peaking EQ bands → tilt → pan → volume →
 
 Volume / EQ / balance changes are **audible AND visible** in the spectrum.
 
+The controls themselves sound too (`src/player/controlSound.ts`): notches, slider grip and stop, button down and up,
+coloured by a material per skin. Only a pointer on a control makes a sound; values that change on their own never do.
+`CONTROL_SOUNDS_ENABLED` turns the sounds and their switch off together. `node --test src/player/controlSound.test.mjs`.
+
 ## Layout grammars
 
 One silhouette, many control arrangements — all fitted inside the mask, all gated so

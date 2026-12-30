@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Composite, type RuntimeSkinView } from "../player/Composite";
+import { ControlSoundSwitch } from "../player/ControlSoundSwitch";
 import type { Template } from "../template/schema";
 import type { SkinAssets } from "../player/skins";
 import type { SpotifyDrive, SpotifyHook } from "../spotify/useSpotify";
@@ -55,6 +56,7 @@ export function MobileChrome({ template, skins, skinId, setSkinId, onCreate, sp,
       <header className="m-topbar">
         <Brand size="sm" className="m-title" />
         <div className="m-topbar-actions">
+          <ControlSoundSwitch className="m-menu" />
           {share}
           {connectEnabled && <MobileSpotify sp={sp} mode={mode} setMode={setMode} />}
           <button className="m-cta" onClick={fire} aria-label="Create your own skin">
@@ -92,7 +94,7 @@ export function MobileChrome({ template, skins, skinId, setSkinId, onCreate, sp,
                 // their OWN device frame + template (not the bundled donor).
                 <Composite template={template} skinId={s.id}
                   runtime={runtimes?.[s.id]}
-                  spotifyDrive={i === sw.index ? spotifyDrive : null} />
+                  spotifyDrive={i === sw.index ? spotifyDrive : null} sounds />
               ) : (
                 <div className="m-placeholder" />
               )}
