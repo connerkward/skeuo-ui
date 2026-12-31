@@ -12,6 +12,7 @@
 //   • Response: { boxes: [{bind, x, y, w, h, conf?}] } — normalized 0..1, only
 //     the controls the model could locate (others omitted; caller keeps prior).
 
+import { CREATE_ENABLED } from "../../src/generate/createFlag";
 import { extractSlots, type SlotControl } from "../../src/generate/director";
 
 interface Env {
@@ -25,6 +26,7 @@ interface Body {
 
 export const onRequestPost = async (ctx: { request: Request; env: Env }): Promise<Response> => {
   const { request, env } = ctx;
+  if (!CREATE_ENABLED) return json({ error: "creating skins is switched off for now" }, 503);
   try {
     const body = (await request.json()) as Body;
     const image = body.imageDataUrl || body.imageUrl;

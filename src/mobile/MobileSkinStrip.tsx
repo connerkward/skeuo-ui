@@ -16,7 +16,7 @@ import type { Template, Region } from "../template/schema";
 export function MobileSkinStrip({ skins, index, createIdx, onPick }: {
   skins: SkinAssets[];
   index: number;       // current page (a skin index, or createIdx for the create page)
-  createIdx: number;
+  createIdx?: number;  // absent while creating skins is switched off
   onPick: (i: number) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -97,16 +97,18 @@ export function MobileSkinStrip({ skins, index, createIdx, onPick }: {
           </span>
         </button>
       ))}
-      <button
-        data-idx={createIdx}
-        ref={(el) => { items.current[createIdx] = el; }}
-        className={`m-strip-item m-strip-create ${index === createIdx ? "on" : ""}`}
-        onClick={() => onPick(createIdx)}
-        aria-label="Generate your own"
-        title="Generate your own"
-      >
-        <span className="m-strip-plus">+</span>
-      </button>
+      {createIdx !== undefined && (
+        <button
+          data-idx={createIdx}
+          ref={(el) => { items.current[createIdx] = el; }}
+          className={`m-strip-item m-strip-create ${index === createIdx ? "on" : ""}`}
+          onClick={() => onPick(createIdx)}
+          aria-label="Generate your own"
+          title="Generate your own"
+        >
+          <span className="m-strip-plus">+</span>
+        </button>
+      )}
     </nav>
   );
 }

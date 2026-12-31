@@ -15,7 +15,7 @@ interface Props {
   skins: SkinAssets[];          // visible skins (already !hidden filtered)
   skinId: string;
   setSkinId: (id: string) => void;
-  onCreate?: () => void;        // fired by the trailing "Generate your own" page
+  onCreate?: () => void;        // fired by the trailing "Generate your own" page; without it there is no such page and no Create button
   // Spotify connect lives in the top bar; the drive (when in spotify mode) makes
   // the on-screen skin reflect real playback instead of the local demo.
   sp: SpotifyHook;
@@ -37,9 +37,9 @@ interface Props {
 export function MobileChrome({ template, skins, skinId, setSkinId, onCreate, sp, mode, setMode, spotifyDrive,
   connectEnabled, share, runtimes }: Props) {
   // pages = every visible skin, plus one trailing "create" page
-  const createIdx = skins.length;
+  const createIdx = onCreate ? skins.length : undefined;
   const startIdx = Math.max(0, skins.findIndex((s) => s.id === skinId));
-  const sw = useSwipe(skins.length + 1, startIdx);
+  const sw = useSwipe(skins.length + (onCreate ? 1 : 0), startIdx);
 
   // keep the app's skinId in sync with the swiped page (skip the create page)
   useEffect(() => {
@@ -59,9 +59,11 @@ export function MobileChrome({ template, skins, skinId, setSkinId, onCreate, sp,
           <ControlSoundSwitch className="m-menu" />
           {share}
           {connectEnabled && <MobileSpotify sp={sp} mode={mode} setMode={setMode} />}
-          <button className="m-cta" onClick={fire} aria-label="Create your own skin">
-            <span className="m-cta-mark">✦</span> Create
-          </button>
+          {onCreate && (
+            <button className="m-cta" onClick={fire} aria-label="Create your own skin">
+              <span className="m-cta-mark">✦</span> Create
+            </button>
+          )}
         </div>
       </header>
 
@@ -100,13 +102,15 @@ export function MobileChrome({ template, skins, skinId, setSkinId, onCreate, sp,
               )}
             </div>
           ))}
-          <div className="m-page m-create" key="__create">
-            <button className="m-create-card" onClick={fire}>
-              <span className="m-create-plus">+</span>
-              <span className="m-create-label">Generate your own</span>
-              <span className="m-create-sub">Design a new skeuomorphic skin</span>
-            </button>
-          </div>
+          {onCreate && (
+            <div className="m-page m-create" key="__create">
+              <button className="m-create-card" onClick={fire}>
+                <span className="m-create-plus">+</span>
+                <span className="m-create-label">Generate your own</span>
+                <span className="m-create-sub">Design a new skeuomorphic skin</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

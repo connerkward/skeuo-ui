@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Composite } from "./player/Composite";
+import { CREATE_ENABLED } from "./generate/createFlag";
 import { ControlSoundSwitch } from "./player/ControlSoundSwitch";
 import { SkinThumb } from "./player/SkinThumb";
 import { skinFont, skinFontStyle, ensureGoogleFont, isFontReady, preloadSkinFonts } from "./player/skinFonts";
@@ -300,7 +301,7 @@ export default function App() {
           skins={galleryMobile}
           skinId={skinId}
           setSkinId={setSkinId}
-          onCreate={() => setShowCreate(true)}
+          onCreate={CREATE_ENABLED ? () => setShowCreate(true) : undefined}
           sp={sp}
           mode={mode}
           setMode={setMode}
@@ -316,7 +317,7 @@ export default function App() {
             />
           }
         />
-        {showCreate && (
+        {CREATE_ENABLED && showCreate && (
           <div className="wiz-modal" onPointerDown={(e) => e.target === e.currentTarget && setShowCreate(false)}>
             <button className="create-close" onClick={() => setShowCreate(false)} aria-label="Close create">×</button>
             <CreateWizard onCreated={onCreated} />
@@ -362,9 +363,11 @@ export default function App() {
             ⤓ Desktop
           </button>
           {/* the ONE call-to-action — everything else is subordinate to this */}
-          <button className={`tb-cta ${showCreate ? "open" : ""}`} onClick={() => setShowCreate((v) => !v)}>
-            {showCreate ? <>× Close</> : <><span className="tb-cta-plus">✦</span> Create your own skin</>}
-          </button>
+          {CREATE_ENABLED && (
+            <button className={`tb-cta ${showCreate ? "open" : ""}`} onClick={() => setShowCreate((v) => !v)}>
+              {showCreate ? <>× Close</> : <><span className="tb-cta-plus">✦</span> Create your own skin</>}
+            </button>
+          )}
         </div>
       </header>
 
@@ -477,7 +480,7 @@ export default function App() {
         </div>
       )}
 
-      {showCreate && (
+      {CREATE_ENABLED && showCreate && (
         <div className="wiz-modal" onPointerDown={(e) => e.target === e.currentTarget && setShowCreate(false)}>
           <button className="create-close" onClick={() => setShowCreate(false)} aria-label="Close create">×</button>
           <CreateWizard onCreated={onCreated} />

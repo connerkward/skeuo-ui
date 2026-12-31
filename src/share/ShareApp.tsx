@@ -1,3 +1,4 @@
+import { CREATE_ENABLED } from "../generate/createFlag";
 import { useEffect, useMemo, useState } from "react";
 import type { Template } from "../template/schema";
 import { Composite, type RuntimeSkinView } from "../player/Composite";
@@ -63,7 +64,7 @@ export default function ShareApp() {
           {load.state === "loading"
             ? <p className="share-msg">Loading shared player…</p>
             : <p className="share-msg share-err">{load.message}</p>}
-          <a className="share-cta" href="/">Create your own →</a>
+          <a className="share-cta" href="/">{CREATE_ENABLED ? "Create your own" : "More skins"} →</a>
         </div>
       </div>
     );
@@ -107,7 +108,7 @@ export default function ShareApp() {
           <DesktopHandoff skinId={skin.id} skinName={name} />
 
           {/* 4 — Make your own */}
-          <a className="share-cta share-create" href="/">Create your own →</a>
+          <a className="share-cta share-create" href="/">{CREATE_ENABLED ? "Create your own" : "More skins"} →</a>
         </aside>
       </main>
     </div>

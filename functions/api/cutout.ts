@@ -19,6 +19,7 @@
 //     Without that, anyone could loop POSTs and run up an unbounded fal bill the $10
 //     cap never saw. Reserve up front, refund if BiRefNet fails.
 
+import { CREATE_ENABLED } from "../../src/generate/createFlag";
 import { removeBackground, BIREFNET_MODEL } from "../../src/generate/pipeline";
 import { reserve, refund, CUT_BUCKET, BIREFNET_COST_CENTS, type MeterEnv } from "../../src/generate/meter";
 
@@ -34,6 +35,7 @@ function clientIp(req: Request): string {
 
 export const onRequestPost = async (ctx: { request: Request; env: Env }): Promise<Response> => {
   const { request, env } = ctx;
+  if (!CREATE_ENABLED) return json({ error: "creating skins is switched off for now" }, 503);
   if (!env.FAL_KEY) return json({ error: "server missing FAL_KEY" }, 500);
 
   const ct = request.headers.get("content-type") ?? "";

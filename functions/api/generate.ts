@@ -53,6 +53,7 @@
 //   4. ASYNC / 75s SYNCHRONOUS REQUEST — PARTIAL, documented honestly below
 //      (search "JOB STATE").
 // ------------------------------------------------------------------
+import { CREATE_ENABLED } from "../../src/generate/createFlag";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
 // @ts-expect-error — wasm asset import resolved by the CF/wrangler bundler
 import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
@@ -211,6 +212,7 @@ export const onRequestGet = async (ctx: Ctx): Promise<Response> => {
 
 export const onRequestPost = async (ctx: Ctx): Promise<Response> => {
   const { request, env } = ctx;
+  if (!CREATE_ENABLED) return json({ status: "error", error: "creating skins is switched off for now" }, 503);
   if (!env.FAL_KEY) return json({ status: "error", error: "server missing FAL_KEY" }, 500);
   let body: any;
   try { body = await request.json(); } catch { return json({ status: "error", error: "invalid JSON" }, 400); }
